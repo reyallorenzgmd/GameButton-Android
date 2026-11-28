@@ -4,12 +4,12 @@
     "win": "2.2091",
     "android": "2.2091"
   },
-  "id": "reyallorenzgd.zoink_game_button",
+  "id": "reyallorenzgmd.zoink_game_button",
   "name": "Zoink's Game Button",
-  "version": "v0.2.1",
-  "developer": "LorenzGD",
+  "version": "v1.0.0",
+  "developer": "LorenzGMD",
   "description": "A visual-only Game/OBS toggle button inspired by OBS Jukebox. It does not route or separate audio.",
-  "tags": ["utility"],
+  "tags": ["cosmetic"],
   "dependencies": {
     "geode.node-ids": ">=v1.24.0"
   }
