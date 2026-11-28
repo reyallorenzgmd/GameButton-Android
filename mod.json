@@ -6,7 +6,7 @@
   },
   "id": "reyallorenzgd.zoink_game_button",
   "name": "Zoink's Game Button",
-  "version": "v0.2.0",
+  "version": "v0.2.1",
   "developer": "LorenzGD",
   "description": "A visual-only Game/OBS toggle button inspired by OBS Jukebox. It does not route or separate audio.",
   "tags": ["utility"],
