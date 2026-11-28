@@ -6,7 +6,6 @@
 using namespace geode::prelude;
 
 class $modify(GameButtonPauseLayer, PauseLayer) {
-
     struct Fields {
         bool obsMode = false;
     };
@@ -14,25 +13,14 @@ class $modify(GameButtonPauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
 
-        // Ensure PauseLayer node IDs are available.
-        NodeIDs::get()->provide(this);
+        NodeIDs::provideFor(this);
 
-        auto musicSlider = this->getChildByID("music-slider");
-        auto sfxSlider = this->getChildByID("sfx-slider");
+        auto centerMenu = this->getChildByID("center-button-menu");
 
-        if (!musicSlider || !sfxSlider) {
-            log::warn("Game Button: Could not find both sliders!");
+        if (!centerMenu) {
+            log::warn("Game Button: Center menu not found!");
             return;
         }
-
-        // Calculate the midpoint between the sliders.
-        auto musicPos = musicSlider->getPosition();
-        auto sfxPos = sfxSlider->getPosition();
-
-        CCPoint buttonPos = ccp(
-            (musicPos.x + sfxPos.x) / 2.f,
-            (musicPos.y + sfxPos.y) / 2.f
-        );
 
         auto sprite = ButtonSprite::create(
             "Game", 120, true,
@@ -51,31 +39,23 @@ class $modify(GameButtonPauseLayer, PauseLayer) {
         if (!button)
             return;
 
-        auto menu = CCMenu::create();
+        button->setID("game-button");
+        centerMenu->addChild(button);
+        centerMenu->updateLayout();
 
-        if (!menu)
-            return;
-
-        menu->setID("game-button-menu");
-        menu->setPosition(buttonPos);
-        menu->addChild(button);
-
-        this->addChild(menu, 20);
-
-        log::info("Game Button successfully created!");
+        log::info("Game Button: Added to center menu!");
     }
 
     void onGameButton(CCObject* sender) {
         m_fields->obsMode = !m_fields->obsMode;
 
-        auto button =
-            typeinfo_cast<CCMenuItemSpriteExtra*>(sender);
-
+        auto button = typeinfo_cast<CCMenuItemSpriteExtra*>(sender);
         if (!button)
             return;
 
-        auto sprite =
-            typeinfo_cast<ButtonSprite*>(button->getNormalImage());
+        auto sprite = typeinfo_cast<ButtonSprite*>(
+            button->getNormalImage()
+        );
 
         if (sprite) {
             sprite->setString(
