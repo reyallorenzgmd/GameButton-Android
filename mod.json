@@ -5,9 +5,9 @@
     "android": "2.2091"
   },
   "id": "local.game_button_only",
-  "name": "Game Button Only (Prototype)",
-  "version": "v0.1.0",
-  "developer": "Local prototype",
+  "name": "Zoink's Game Button",
+  "version": "v0.2.0",
+  "developer": "LorenzGD",
   "description": "A visual-only Game/OBS toggle button inspired by OBS Jukebox. It does not route or separate audio.",
   "tags": ["utility"],
   "dependencies": {
