@@ -1,17 +1,38 @@
+
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PauseLayer.hpp>
+#include <Geode/utils/NodeIDs.hpp>
 
 using namespace geode::prelude;
 
-namespace {
-    bool obsMode = false;
-}
-
 class $modify(GameButtonPauseLayer, PauseLayer) {
 
-    bool init(bool isPaused) {
-        if (!PauseLayer::init(isPaused))
-            return false;
+    struct Fields {
+        bool obsMode = false;
+    };
+
+    void customSetup() {
+        PauseLayer::customSetup();
+
+        // Ensure PauseLayer node IDs are available.
+        NodeIDs::get()->provide(this);
+
+        auto musicSlider = this->getChildByID("music-slider");
+        auto sfxSlider = this->getChildByID("sfx-slider");
+
+        if (!musicSlider || !sfxSlider) {
+            log::warn("Game Button: Could not find both sliders!");
+            return;
+        }
+
+        // Calculate the midpoint between the sliders.
+        auto musicPos = musicSlider->getPosition();
+        auto sfxPos = sfxSlider->getPosition();
+
+        CCPoint buttonPos = ccp(
+            (musicPos.x + sfxPos.x) / 2.f,
+            (musicPos.y + sfxPos.y) / 2.f
+        );
 
         auto sprite = ButtonSprite::create(
             "Game", 120, true,
@@ -19,7 +40,7 @@ class $modify(GameButtonPauseLayer, PauseLayer) {
         );
 
         if (!sprite)
-            return true;
+            return;
 
         auto button = CCMenuItemSpriteExtra::create(
             sprite,
@@ -28,37 +49,38 @@ class $modify(GameButtonPauseLayer, PauseLayer) {
         );
 
         if (!button)
-            return true;
-
-        auto winSize = CCDirector::sharedDirector()->getWinSize();
+            return;
 
         auto menu = CCMenu::create();
+
         if (!menu)
-            return true;
+            return;
 
-        menu->setPosition(
-            winSize.width * 0.15f,
-            winSize.height * 0.5f
-        );
-
+        menu->setID("game-button-menu");
+        menu->setPosition(buttonPos);
         menu->addChild(button);
-        this->addChild(menu, 10);
 
-        return true;
+        this->addChild(menu, 20);
+
+        log::info("Game Button successfully created!");
     }
 
     void onGameButton(CCObject* sender) {
-        obsMode = !obsMode;
+        m_fields->obsMode = !m_fields->obsMode;
 
-        auto button = typeinfo_cast<CCMenuItemSpriteExtra*>(sender);
+        auto button =
+            typeinfo_cast<CCMenuItemSpriteExtra*>(sender);
 
-        if (button) {
-            auto sprite = typeinfo_cast<ButtonSprite*>(
-                button->getNormalImage()
+        if (!button)
+            return;
+
+        auto sprite =
+            typeinfo_cast<ButtonSprite*>(button->getNormalImage());
+
+        if (sprite) {
+            sprite->setString(
+                m_fields->obsMode ? "OBS" : "Game"
             );
-
-            if (sprite)
-                sprite->setString(obsMode ? "OBS" : "Game");
         }
     }
 };
