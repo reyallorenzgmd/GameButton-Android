@@ -9,8 +9,12 @@
   "version": "v0.1.0",
   "developer": "Local prototype",
   "description": "A visual-only Game/OBS toggle button inspired by OBS Jukebox. It does not route or separate audio.",
-  "tags": ["utility"],
-  "dependencies": {
-    "geode.node-ids": ">=v1.24.0"
-  }
+  "tags": ["utility"]
+  "dependencies": [
+    {
+        "id": "geode.node-ids",
+        "version": "v1.24.0",
+        "importance": "required"
+    }
+  ]
 }
