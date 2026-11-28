@@ -27,25 +27,22 @@ class $modify(GameButtonPauseLayer, PauseLayer) {
             menu_selector(GameButtonPauseLayer::onGameButton)
         );
 
-        auto leftMenu = typeinfo_cast<CCMenu*>(
-            this->getChildByID("left-button-menu")
+        if (!button)
+            return true;
+
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
+
+        auto menu = CCMenu::create();
+        if (!menu)
+            return true;
+
+        menu->setPosition(
+            winSize.width * 0.15f,
+            winSize.height * 0.5f
         );
 
-        if (leftMenu) {
-            leftMenu->addChild(button);
-            leftMenu->updateLayout();
-        } else {
-            auto winSize = CCDirector::sharedDirector()->getWinSize();
-            auto menu = CCMenu::create();
-
-            menu->setPosition(
-                winSize.width * 0.15f,
-                winSize.height * 0.5f
-            );
-
-            menu->addChild(button);
-            this->addChild(menu, 10);
-        }
+        menu->addChild(button);
+        this->addChild(menu, 10);
 
         return true;
     }
@@ -60,9 +57,8 @@ class $modify(GameButtonPauseLayer, PauseLayer) {
                 button->getNormalImage()
             );
 
-            if (sprite) {
+            if (sprite)
                 sprite->setString(obsMode ? "OBS" : "Game");
-            }
         }
     }
 };
