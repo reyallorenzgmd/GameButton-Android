@@ -2,15 +2,61 @@
   "geode": "6.0.0",
   "gd": {
     "win": "2.2091",
+    "mac": "2.2091",
     "android": "2.2091"
   },
-  "id": "reyallorenzgmd.zoink_game_button",
-  "name": "Zoink's Game Button",
+  "id": "reyallorenzgmd.obsjukebox-android",
+  "name": "OBS Jukebox Android",
   "version": "v1.0.0",
-  "developer": "LorenzGMD",
-  "description": "A visual-only Game/OBS toggle button inspired by OBS Jukebox. It does not route or separate audio.",
-  "tags": ["cosmetic"],
+  "developers": [
+    "Navinor",
+    "babbur",
+    "reyallorenzgmd"
+  ],
+  "description": "Standalone Android adaptation of OBS Jukebox.",
+  "links": {
+    "source": "https://github.com/navinor/OBSJukebox"
+  },
+  "issues": {
+    "info": "Report problems on GitHub.",
+    "url": "https://github.com/navinor/OBSJukebox/issues"
+  },
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "name": "Enable OBS Jukebox",
+      "default": true
+    },
+    "pitch-shift-replacement": {
+      "type": "bool",
+      "name": "Pitch shift the OBS song",
+      "description": "Follow other mods' pitch shift.",
+      "default": true
+    },
+    "offset": {
+      "type": "custom:obs-offset",
+      "name": "Song offset (seconds)",
+      "default": 0.0
+    },
+    "update-mode": {
+      "type": "string",
+      "name": "Updates",
+      "description": "Update preferences.",
+      "default": "Ask me",
+      "one-of": [
+        "Ask me",
+        "Install when GD and OBS close",
+        "Install right away",
+        "Don't check"
+      ]
+    }
+  },
+  "tags": [
+    "utility",
+    "music"
+  ],
   "dependencies": {
-    "geode.node-ids": ">=v1.24.0"
+    "fleym.nongd": ">=v3.9.0",
+    "geode.node-ids": ">=v1.23.0"
   }
 }
