@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <optional>
@@ -12,13 +11,12 @@ struct SongInfo {
     std::string name;
     std::string artist;
     std::string path;
-    int startOffset = 0;
+    float startOffset = 0.0f;
     bool isDefault = false;
 };
 
 bool initialize();
 void shutdown();
-
 bool isAvailable();
 
 std::optional<SongInfo> getActiveSong(int songID);
