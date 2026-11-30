@@ -37,7 +37,3 @@ static void shutdownAndroidSystems() {
 $on_mod(Loaded) {
     obsjukebox::android::initializeAndroidSystems();
 }
-
-$on_mod(Unloaded) {
-    obsjukebox::android::shutdownAndroidSystems();
-}
