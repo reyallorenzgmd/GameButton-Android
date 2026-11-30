@@ -1,8 +1,6 @@
-
 #include "JukeboxLink.hpp"
 
 #include <Geode/Geode.hpp>
-#include <jukebox/managers/nong_manager.hpp>
 
 using namespace geode::prelude;
 
@@ -22,22 +20,15 @@ bool initialize() {
         log::warn(
             "OBSJukebox Android: Jukebox is not loaded."
         );
-        return false;
-    }
 
-    auto& manager = jukebox::NongManager::get();
-
-    if (!manager.initialized()) {
-        log::warn(
-            "OBSJukebox Android: Jukebox is not initialized."
-        );
+        initialized = false;
         return false;
     }
 
     initialized = true;
 
     log::info(
-        "OBSJukebox Android: Connected to Jukebox!"
+        "OBSJukebox Android: Jukebox mod detected!"
     );
 
     return true;
@@ -55,50 +46,17 @@ bool isAvailable() {
     if (!initialized)
         return false;
 
-    auto jukeboxMod =
-        Loader::get()->getLoadedMod("fleym.nongd");
-
-    return jukeboxMod &&
-        jukebox::NongManager::get().initialized();
+    return Loader::get()->getLoadedMod("fleym.nongd") != nullptr;
 }
 
 std::optional<SongInfo> getActiveSong(int songID) {
     if (!isAvailable())
         return std::nullopt;
 
-    auto& manager = jukebox::NongManager::get();
+    // Active-song retrieval will be implemented
+    // through a supported Jukebox integration API.
 
-    auto nongs = manager.getNongs(songID);
-
-    if (!nongs || !*nongs)
-        return std::nullopt;
-
-    auto* collection = *nongs;
-
-    auto* active = collection->active();
-
-    if (!active)
-        return std::nullopt;
-
-    auto* metadata = active->metadata();
-
-    if (!metadata)
-        return std::nullopt;
-
-    SongInfo result;
-
-    result.songID = metadata->gdID;
-    result.uniqueID = metadata->uniqueID;
-    result.name = metadata->name;
-    result.artist = metadata->artist;
-    result.startOffset = metadata->startOffset;
-    result.isDefault = collection->isDefaultActive();
-
-    if (auto path = active->path()) {
-        result.path = path->string();
-    }
-
-    return result;
+    return std::nullopt;
 }
 
 }
