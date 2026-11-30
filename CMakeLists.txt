@@ -52,5 +52,5 @@ setup_geode_mod(
     ${PROJECT_NAME}
     EXTERNALS
         fleym.nongd:v${JUKEBOX_VERSION}
-        geode.node-ids:v1.24.0
+        geode.node-ids:v1.23.0
 )
