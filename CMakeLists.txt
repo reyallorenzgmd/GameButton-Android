@@ -11,7 +11,6 @@ set(JUKEBOX_VERSION 3.9.0)
 
 # Android port source files
 add_library(${PROJECT_NAME} SHARED
-    src/main.cpp
     src/Main_Android.cpp
     src/AndroidManager.cpp
     src/SongManager.cpp
