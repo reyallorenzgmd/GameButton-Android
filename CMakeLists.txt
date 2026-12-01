@@ -16,6 +16,7 @@ add_library(${PROJECT_NAME} SHARED
     src/AudioTap.cpp
     src/EffectsPlayback.cpp
     src/LevelIdentity.cpp
+    src/OBSRowControl.cpp
     src/JukeboxLink.cpp
 )
 
