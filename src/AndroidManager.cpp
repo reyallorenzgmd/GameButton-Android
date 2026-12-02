@@ -1,8 +1,12 @@
 
 #include "AndroidManager.hpp"
 
+#include <Geode/Geode.hpp>
+
 #include <algorithm>
 #include <cmath>
+
+using namespace geode::prelude;
 
 namespace obsjukebox {
 namespace android {
@@ -11,9 +15,29 @@ bool AndroidManager::initialize() {
     if (m_initialized.load())
         return true;
 
+    float music = Mod::get()->getSavedValue<float>(
+        "obs-music-volume", 1.0f
+    );
+
+    float effects = Mod::get()->getSavedValue<float>(
+        "obs-effects-volume", 1.0f
+    );
+
+    if (!std::isfinite(music))
+        music = 1.0f;
+
+    if (!std::isfinite(effects))
+        effects = 1.0f;
+
     m_mode.store(AudioMode::Game);
-    m_musicVolume.store(1.0f);
-    m_effectsVolume.store(1.0f);
+
+    m_musicVolume.store(
+        std::clamp(music, 0.0f, 1.0f)
+    );
+
+    m_effectsVolume.store(
+        std::clamp(effects, 0.0f, 1.0f)
+    );
 
     m_initialized.store(true);
 
@@ -37,10 +61,8 @@ AudioMode AndroidManager::getMode() const {
 }
 
 void AndroidManager::toggleMode() {
-    AudioMode current = getMode();
-
     setMode(
-        current == AudioMode::Game
+        getMode() == AudioMode::Game
             ? AudioMode::OBS
             : AudioMode::Game
     );
@@ -50,8 +72,12 @@ void AndroidManager::setMusicVolume(float volume) {
     if (!std::isfinite(volume))
         return;
 
-    m_musicVolume.store(
-        std::clamp(volume, 0.0f, 1.0f)
+    volume = std::clamp(volume, 0.0f, 1.0f);
+
+    m_musicVolume.store(volume);
+
+    Mod::get()->setSavedValue(
+        "obs-music-volume", volume
     );
 }
 
@@ -63,8 +89,12 @@ void AndroidManager::setEffectsVolume(float volume) {
     if (!std::isfinite(volume))
         return;
 
-    m_effectsVolume.store(
-        std::clamp(volume, 0.0f, 1.0f)
+    volume = std::clamp(volume, 0.0f, 1.0f);
+
+    m_effectsVolume.store(volume);
+
+    Mod::get()->setSavedValue(
+        "obs-effects-volume", volume
     );
 }
 
