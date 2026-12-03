@@ -11,15 +11,24 @@ using namespace geode::prelude;
 namespace {
 
 bool obsPlaybackRequested = false;
+bool obsPlaybackAttempted = false;
 
-void startOBSPlayback(PlayLayer* layer) {
+bool startOBSPlayback(PlayLayer* layer) {
     if (!layer || !layer->m_level)
-        return;
+        return false;
 
     auto& manager =
         obsjukebox::android::getAndroidManager();
 
-    int songID = layer->m_level->m_songID;
+    // Match Jukebox's song ID calculation.
+    int songID = layer->m_level->m_songID > 0
+        ? layer->m_level->m_songID
+        : -layer->m_level->m_audioTrack - 1;
+
+    log::info(
+        "OBSJukebox Android: Looking up OBS selection for song ID {}.",
+        songID
+    );
 
     auto selected =
         separate_song::jukebox_link::getActiveSong(songID);
@@ -29,14 +38,14 @@ void startOBSPlayback(PlayLayer* layer) {
             "OBSJukebox Android: No OBS selection for song ID {}.",
             songID
         );
-        return;
+        return false;
     }
 
     if (selected->path.empty()) {
         log::error(
             "OBSJukebox Android: Selected song has no valid file path."
         );
-        return;
+        return false;
     }
 
     log::info(
@@ -51,12 +60,14 @@ void startOBSPlayback(PlayLayer* layer) {
         log::error(
             "OBSJukebox Android: Could not start selected OBS song."
         );
-        return;
+        return false;
     }
 
     log::info(
         "OBSJukebox Android: OBS playback requested successfully."
     );
+
+    return true;
 }
 
 void updateOBSPlayback(PlayLayer* layer) {
@@ -68,7 +79,7 @@ void updateOBSPlayback(PlayLayer* layer) {
         obsjukebox::android::AudioMode::OBS;
 
     if (!obsMode) {
-        if (obsPlaybackRequested) {
+        if (obsPlaybackAttempted) {
             separate_song::music_playback::stop();
 
             log::info(
@@ -77,12 +88,14 @@ void updateOBSPlayback(PlayLayer* layer) {
         }
 
         obsPlaybackRequested = false;
+        obsPlaybackAttempted = false;
         return;
     }
 
-    if (!obsPlaybackRequested) {
-        obsPlaybackRequested = true;
-        startOBSPlayback(layer);
+    // Only attempt the lookup once per OBS-mode activation.
+    if (!obsPlaybackAttempted) {
+        obsPlaybackAttempted = true;
+        obsPlaybackRequested = startOBSPlayback(layer);
     }
 
     separate_song::music_playback::setVolume(
@@ -100,6 +113,7 @@ class $modify(OBSGameplayMusic, PlayLayer) {
         PlayLayer::startMusic();
 
         obsPlaybackRequested = false;
+        obsPlaybackAttempted = false;
 
         updateOBSPlayback(this);
     }
@@ -114,8 +128,8 @@ class $modify(OBSGameplayMusic, PlayLayer) {
         separate_song::music_playback::stop();
 
         obsPlaybackRequested = false;
+        obsPlaybackAttempted = false;
 
         PlayLayer::onQuit();
     }
 };
-
