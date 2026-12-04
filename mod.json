@@ -1,5 +1,5 @@
 {
-  "geode": "6.0.0",
+  "geode": "6.1.0",
   "gd": {
     "win": "2.2091",
     "mac": "2.2091",
@@ -56,7 +56,7 @@
     "music"
   ],
   "dependencies": {
-    "fleym.nongd": ">=v3.9.0",
+    "fleym.nongd": ">=v3.9.1",
     "geode.node-ids": ">=v1.23.0"
   }
 }
