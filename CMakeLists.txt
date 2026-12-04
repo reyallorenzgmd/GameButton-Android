@@ -6,7 +6,7 @@ project(OBSJukeboxAndroid LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(JUKEBOX_VERSION 3.9.0)
+set(JUKEBOX_VERSION 3.9.1)
 
 add_library(${PROJECT_NAME} SHARED
     src/Main_Android.cpp
