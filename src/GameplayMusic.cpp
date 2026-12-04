@@ -20,7 +20,6 @@ bool startOBSPlayback(PlayLayer* layer) {
     auto& manager =
         obsjukebox::android::getAndroidManager();
 
-    // Match Jukebox's song ID calculation.
     int songID = layer->m_level->m_songID > 0
         ? layer->m_level->m_songID
         : -layer->m_level->m_audioTrack - 1;
@@ -92,7 +91,6 @@ void updateOBSPlayback(PlayLayer* layer) {
         return;
     }
 
-    // Only attempt the lookup once per OBS-mode activation.
     if (!obsPlaybackAttempted) {
         obsPlaybackAttempted = true;
         obsPlaybackRequested = startOBSPlayback(layer);
@@ -110,6 +108,10 @@ void updateOBSPlayback(PlayLayer* layer) {
 class $modify(OBSGameplayMusic, PlayLayer) {
 
     void startMusic() {
+        log::info(
+            "OBSJukebox Android: PlayLayer::startMusic called."
+        );
+
         PlayLayer::startMusic();
 
         obsPlaybackRequested = false;
